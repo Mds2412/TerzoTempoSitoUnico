@@ -647,7 +647,7 @@ section[role=tabpanel]>.path{margin-top:14px!important}
 .path>h2+.lead{margin-top:-8px!important}
 .pill{white-space:nowrap}
 .txt th,.txt td{text-align:left;padding:8px 8px}
-#b-sum th{white-space:nowrap;font-size:1rem}
+#b-sum th{white-space:nowrap;font-size:1rem}#b-sum tr.rneg td:not(:first-child){color:var(--risk,#c62828);font-weight:600}
 #fasce th{font-size:.9rem}
 #fasce td{font-size:.86rem}
 .card .btn.inline{margin-top:12px}
@@ -994,6 +994,16 @@ details.qh{margin-top:6px}details.qh summary{cursor:pointer;font-size:.85rem;opa
    <div class="tt-btns"><button type="button" class="btn ghost" id="tt-prev">Indietro</button><button type="button" class="btn" id="tt-next">Avanti</button></div></div>
  </div>
 </div>
+<style id="tt-contr">
+:root{--lnk:#1d4ed8}:root[data-theme="dark"]{--lnk:#8ab4ff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lnk:#8ab4ff}}
+.oth-ck{display:flex!important;justify-content:flex-start!important;align-items:center;gap:10px;padding:7px 0;text-align:left}.oth-ck input{flex:none;width:22px!important;height:22px!important;margin:0;padding:0}
+.wvb{position:relative;padding:12px 10px;margin:10px 0}.wvb::before{content:'';position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;pointer-events:none}
+.wvb table{border:0}.wvb td,.wvb th{border-left:0;border-right:0}.wvb tr:first-child td{border-top:0}.wvb .sec-h{border-radius:10px;border-top:10px solid var(--surface);background-clip:padding-box}.wvb tr.tot td{background:var(--accent-soft);border-top:0;border-radius:0}.wvb tr.tot td:first-child{border-radius:10px 0 0 10px}.wvb tr.tot td:last-child{border-radius:0 10px 10px 0}
+table.mini{border-collapse:separate;border-spacing:0 8px}table.mini th{text-align:center!important;border:0}table.mini th:first-child{text-align:left!important}table.mini td{border:0!important;vertical-align:middle;padding:0 6px}table.mini td:first-child{text-align:left}table.mini .eur{max-width:none!important}
+details.mdat>summary::before,.calcinfo>summary::before{content:none!important;display:none}details.mdat>summary{text-align:left}.calcinfo>summary{display:block!important;padding:0!important;min-height:0!important;font-size:1rem!important;text-align:left}details.mdat{margin:0 0 18px}details.mdat>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:1.05rem}details.mdat>summary::-webkit-details-marker{display:none}details.mdat>summary .mdl{color:var(--lnk);font-weight:600;font-size:.95rem}details.mdat .mdl i{font-style:normal}details.mdat .mc,details.mdat[open] .mo{display:none}details.mdat[open] .mc{display:inline}details.mdat>summary .mdl::after{content:' ▾'}details.mdat[open]>summary .mdl::after{content:' ▴'}details.mdat[open]>summary{margin-bottom:14px}
+.calcinfo{margin-top:12px}.calcinfo>summary{color:var(--lnk);font-weight:600;cursor:pointer;list-style:none}.calcinfo>summary::-webkit-details-marker{display:none}.calcinfo>summary::after{content:' ▾'}.calcinfo[open]>summary::after{content:' ▴'}.calcinfo[open]>summary{margin-bottom:10px}#sim-how:empty{display:none}
+.vgrid{font-variant-numeric:tabular-nums}.vr,.vh{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.2fr .8fr;gap:8px;align-items:center;padding:10px 12px;text-align:right}.vr>div:first-child,.vh>div:first-child{text-align:left}.vh{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);align-items:end}.vr{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}.vr small{display:block;font-size:.7rem;color:var(--muted);font-weight:700;white-space:nowrap}.vr.me{position:relative;background:rgba(255,224,102,.35);border-radius:14px;border-bottom:0;margin:6px -4px;padding:12px 16px;font-weight:700}:root[data-theme="dark"] .vr.me{background:rgba(242,183,5,.16)}.vr.me::before{content:'';position:absolute;inset:0;border:2.5px solid #f2b705;border-radius:14px;pointer-events:none}
+</style>
 <header>
   <div class="brand"><i aria-hidden="true"></i><b>Terzo Tempo</b></div>
   <p class="tag">Facciamo chiarezza su contratti, tasse, strumenti di risparmio e finanza personale per il calciatore dilettante.</p>
@@ -1047,6 +1057,7 @@ details.qh{margin-top:6px}details.qh summary{cursor:pointer;font-size:.85rem;opa
   <div class="cwin"><label class="l" for="cw-sel">Cosa vuoi fare?</label><select class="cw-sel" aria-label="Scegli cosa fare nel contratto"><option value="contratto">Che contratto devo avere?</option><option value="conformita">Sono in regola?</option><option value="netto">Quanto mi resta?</option><option value="offerte">Confronta offerte</option></select></div>
   <h2>Che contratto devo avere?</h2>
   <p class="lead">Inserisci il tuo caso. Ottieni il tipo di contratto corretto, se è in regola e quanto ti resta in tasca.</p>
+  <details class="mdat" id="md_tipo"><summary><span>I tuoi dati</span><span class="mdl"><i class="mo">Modifica dati</i><i class="mc">Chiudi</i></span></summary>
   <div class="card" id="eng-form">
     <div class="q"><label for="e_ruolo">Ruolo</label>
       <select id="e_ruolo" data-k="eng.ruolo" data-r="eng"><option>Calciatore o calciatrice</option><option>Allenatore</option><option>Preparatore atletico</option></select></div>
@@ -1065,17 +1076,17 @@ details.qh{margin-top:6px}details.qh summary{cursor:pointer;font-size:.85rem;opa
       <div class="eur"><input type="text" inputmode="decimal" id="e_net" data-k="eng.net" data-r="eng"></div>
       <p class="sub" id="e_net_h" style="margin:6px 0 0">Scrivi solo uno dei due: se inserisci il netto, ti dico quanto LORDO far scrivere nel contratto.</p></div>
     <div class="q"><label for="e_mesi">Mesi in cui il club ti paga</label>
-      <input type="text" inputmode="numeric" id="e_mesi" data-k="eng.mesi" data-r="eng" placeholder="10 (dal Budget)"></div>
+      <input type="text" inputmode="numeric" id="e_mesi" data-k="eng.mesi" data-r="eng" placeholder="…"></div>
     <div class="q"><label for="e_altri">Altri compensi sportivi nell'anno (altri club)</label>
       <div class="eur"><input type="text" inputmode="decimal" id="e_altri" data-k="eng.altri" data-r="eng"></div></div>
     <div class="q"><label for="e_ore">Ore settimanali, escluse le gare (circa)</label>
       <input type="text" inputmode="decimal" id="e_ore" data-k="eng.ore" data-r="eng"></div>
     <div class="q"><label for="e_ese">Di cui esente: indennità di trasferta e rimborsi (€ l'anno)</label>
-      <div class="eur"><input type="text" inputmode="decimal" id="e_ese" data-k="eng.ese" data-r="eng" placeholder="0"></div></div>
+      <div class="eur"><input type="text" inputmode="decimal" id="e_ese" data-k="eng.ese" data-r="eng" placeholder="…"></div></div>
     <div class="q"><label for="e_pag">Come vieni pagato</label>
       <select id="e_pag" data-k="eng.pag" data-r="eng"><option value="tr">Bonifico (tracciato)</option><option value="cont">Contanti</option></select></div>
     <div class="oth-w" id="oth-eng"></div>
-  </div>
+  </div></details>
   <div class="results" id="eng-out"></div>
 </section>
 
@@ -1084,7 +1095,7 @@ details.qh{margin-top:6px}details.qh summary{cursor:pointer;font-size:.85rem;opa
   <div class="cwin"><label class="l" for="cw-sel">Cosa vuoi fare?</label><select class="cw-sel" aria-label="Scegli cosa fare nel contratto"><option value="contratto">Che contratto devo avere?</option><option value="conformita">Sono in regola?</option><option value="netto">Quanto mi resta?</option><option value="offerte">Confronta offerte</option></select></div>
   <h2>Sono in regola?</h2>
   <p class="lead">Poche domande sul tuo accordo con il club (le risposte già date nel passo «Che contratto» non si ripetono). Rispondi con quello che sai. "Non so" conta come punto da verificare.</p>
-  <div class="card" id="comp-q"></div>
+  <details class="mdat" id="md_regola"><summary><span>I tuoi dati</span><span class="mdl"><i class="mo">Modifica dati</i><i class="mc">Chiudi</i></span></summary><div class="card" id="comp-q"></div></details>
   <div class="flags" id="comp-out"></div>
 </section>
 
@@ -1093,13 +1104,14 @@ details.qh{margin-top:6px}details.qh summary{cursor:pointer;font-size:.85rem;opa
   <div class="cwin"><label class="l" for="cw-sel">Cosa vuoi fare?</label><select class="cw-sel" aria-label="Scegli cosa fare nel contratto"><option value="contratto">Che contratto devo avere?</option><option value="conformita">Sono in regola?</option><option value="netto">Quanto mi resta?</option><option value="offerte">Confronta offerte</option></select></div>
   <h2 id="sim-h">Quanto mi resta, per categoria</h2>
   <p class="lead" id="sim-lead">Metti il compenso lordo annuo che ti offrono in ogni categoria. Il fisco è uguale per tutte, cambia solo quanto il club paga e che tipo di accordo usa.</p>
+  <details class="mdat" id="md_netto"><summary><span>I tuoi dati</span><span class="mdl"><i class="mo">Modifica dati</i><i class="mc">Chiudi</i></span></summary>
   <div class="card oth-w" id="oth-sim" style="margin-bottom:14px"></div>
   <div class="card tw mini" id="sim-in" style="margin-bottom:14px"></div>
   <div class="fields f3">
     <div class="qh-w"><button type="button" class="qh" id="info-rimb" aria-haspopup="dialog" aria-label="Spiegazione: rimborsi spese esenti" title="Cosa sono?">?</button><label class="l" for="s_rimb">Rimborsi spese esenti (€ l'anno)</label>
       <div class="eur"><input type="text" inputmode="decimal" id="s_rimb" data-k="sim.rimb" data-r="sim"></div></div>
     <div><label class="l" for="s_mesi">Mesi in cui il club ti paga</label>
-      <input type="text" inputmode="numeric" id="s_mesi" data-k="sim.mesi" data-r="sim" placeholder="10 (dal Budget)"></div>
+      <input type="text" inputmode="numeric" id="s_mesi" data-k="sim.mesi" data-r="sim" placeholder="…"></div>
     <div><label class="l" for="s_add">Addizionali regionali e comunali</label>
       <div class="suf"><input type="text" inputmode="decimal" id="s_add" data-k="sim.add" data-r="sim"></div></div>
   </div>
@@ -1114,17 +1126,18 @@ details.qh{margin-top:6px}details.qh summary{cursor:pointer;font-size:.85rem;opa
   </div>
   <div class="card tw" id="fasce">
     <h3>Cosa paghi e cosa no</h3>
-    <table class="txt"><thead><tr><th>Compenso in un anno</th><th>INPS</th><th>IRPEF</th><th>INAIL</th></tr></thead><tbody>
+    <div class="wvb"><table class="txt"><thead><tr><th>Compenso in un anno</th><th>INPS</th><th>IRPEF</th><th>INAIL</th></tr></thead><tbody>
       <tr><td>Fino a 5.000 €</td><td>Niente</td><td>Niente</td><td>Niente</td></tr>
       <tr><td>Da 5.000 a 15.000 €</td><td>Sulla parte sopra 5.000 €</td><td>Niente</td><td>Niente</td></tr>
       <tr><td>Oltre 15.000 €</td><td>Sulla parte sopra 5.000 € (previdenziale su metà base fino al 2027)</td><td>Sulla parte sopra 15.000 €</td><td>Niente</td></tr>
       <tr><td>Rimborsi spese di trasferta (con documenti e pagamenti tracciabili)</td><td>Niente</td><td>Niente</td><td>Niente</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p class="sub" style="margin:10px 0 0"><b>INAIL:</b> non c'è nessun premio INAIL per i collaboratori sportivi dilettanti, a nessun livello di compenso. Non è uno sconto sui primi 5.000 €: gli infortuni sono coperti dalla polizza che il club paga con il tesseramento federale, e il club deve farla a prescindere dall'importo. L'INAIL riguarda i dipendenti sportivi, gli apprendisti e i collaboratori amministrativi (circolare INAIL 46/2023). Se il tuo contratto fosse da dipendente, il calcolo cambia.</p>
   </div>
+    <p class="note">Gli importi nelle tre colonne sono esempi per mostrare il calcolo, non dati di mercato. Le soglie valgono per persona sulla somma di tutti i compensi sportivi dell'anno, non per singolo club. Le detrazioni sono quelle da lavoro dipendente, come nelle tabelle AIC: se il tuo altro reddito non è da lavoro dipendente, il risultato cambia.</p>
+  </details>
   <div class="card tw" id="sim-out"></div>
   <div class="card" id="sim-how" style="margin-top:14px"></div>
-  <p class="note">Gli importi nelle tre colonne sono esempi per mostrare il calcolo, non dati di mercato. Le soglie valgono per persona sulla somma di tutti i compensi sportivi dell'anno, non per singolo club. Le detrazioni sono quelle da lavoro dipendente, come nelle tabelle AIC: se il tuo altro reddito non è da lavoro dipendente, il risultato cambia.</p>
   <h3 style="margin-top:28px">Cosa cambia se cambia l'altro reddito</h3>
   <p class="lead">Scegli un compenso. La tabella mostra quanto ti viene tolto per diversi livelli di altro reddito, come lo stipendio.</p>
   <div class="fields"><div><label class="l" for="s_cmp">Compenso sportivo da usare</label>
@@ -1557,25 +1570,31 @@ function bindAll(){
     });
   });
 }
-function renderAll(){R.eng();R.sim();R.comp()}
+function bud13(){return num(BD().ia_tredicesima)>0}function bud14(){return num(BD().ia_quattordicesima)>0}function eff13(){return bud13()||!!(S.oth||{}).m13}function eff14(){return bud14()||!!(S.oth||{}).m14}function mensN(){return 12+(eff13()?1:0)+(eff14()?1:0)}
+var MDS={};function mdDone(id){var E=S.eng||{},o=S.oth||{};if(id==='tipo')return num(E.comp)>0||num(E.net)>0;if(id==='regola')return Q.every(function(q){return !!S.comp[q[0]]});if(id==='netto')return !!(o.tipo&&(o.tipo==='no'||num(o.netm)>0||num(o.neta)>0)&&COLS_ALL.some(function(c){return num(S.sim[c[0]])>0||num(S.sim['n'+c[0].charAt(1)])>0}));return false}
+function mdInit(){['tipo','regola','netto'].forEach(function(id){var d=document.getElementById('md_'+id);if(!d||MDS[id]!==undefined)return;var c=!!mdDone(id);MDS[id]=c;d.open=!c})}
+function mdCheck(){['tipo','regola','netto'].forEach(function(id){var d=document.getElementById('md_'+id);if(!d)return;var c=!!mdDone(id),was=MDS[id];MDS[id]=c;if(c&&was===false){d.open=false;try{d.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}})}
+document.addEventListener('change',function(){setTimeout(mdCheck,60)});
+function zeroBlank(){$$('#p-contratto input[inputmode="decimal"],#p-netto input[inputmode="decimal"],#p-offerte input[inputmode="decimal"]').forEach(function(el){if(el===document.activeElement)return;if(/^0([.,]0+)?$/.test((el.value||'').trim()))el.value='';if(!el.placeholder)el.placeholder='…'})}
+function renderAll(){R.eng();R.sim();R.comp();mdInit();zeroBlank()}
 
 /* ---------- altro reddito (tipo, netto mensile, imponibile) ---------- */
 var OTH_HINT={dip:'Stipendio da dipendente: il netto è l\'importo che ti arriva sul conto ogni mese.',aut:'Lavoro autonomo: se sei in regime forfettario il calcolo cambia, parlane con un professionista.',alt:'Pensione o altro reddito: scrivi quanto ti arriva al mese.'};
 function budNet(){return null;var b=BD(),m=num(b.im_stip);if(!(m>0))return null;var wk=b['W_im_stip'],mo=num(b['M_im_stip']);mo=(mo>=1&&mo<=12)?mo:12;
   return {m:wk?m*52/12:m,ann:m*(wk?52*mo/12:mo)+num(b.ia_tredicesima)+num(b.ia_quattordicesima)}}
 function othImp(){var o=S.oth||{};if(o.tipo!=='dip'&&o.tipo!=='aut'&&o.tipo!=='alt')return {v:0,src:'none'};
-  var bn=budNet();if(bn)return {v:bn.ann,src:'budget'};if(num(o.neta)>0)return {v:num(o.neta),src:'neta'};if(num(o.netm)>0){var ms=num(o.mens)||12;return {v:num(o.netm)*ms,src:'netm',ms:ms}}return {v:0,src:'none'}}
+  var bn=budNet();if(bn)return {v:bn.ann,src:'budget'};if(num(o.neta)>0)return {v:num(o.neta),src:'neta'};if(num(o.netm)>0){var ms=mensN();return {v:num(o.netm)*ms,src:'netm',ms:ms}}return {v:0,src:'none'}}
 function othSum(){var r=othImp(),o=S.oth||{};
   if(o.tipo===''||o.tipo==='no')return o.tipo==='no'?'Nessun altro reddito: l\'IRPEF si calcola solo sul compenso sportivo.':'';
   if(r.src==='cu')return 'Uso <b>'+eur(r.v)+'</b> come altro imponibile annuo (dato dalla CU).';
   if(r.src==='budget'||r.src==='netm'||r.src==='neta')return 'Uso <b>'+eur(r.v)+'</b> come altro imponibile annuo, partendo dal netto'+(r.src==='netm'?' ('+r.ms+' mensilità)':'')+'. È una <b>stima per difetto</b>: l\'imponibile vero è più alto del netto. Il dato preciso arriva con la CU a fine anno.';
   return 'Scrivi il netto mensile dell\'altro lavoro: è una stima.'}
 var _othKey='';
-function othKey(){var o=S.oth||{},bn=budNet();return [o.tipo,bn?'b':'n'].join('|')}
+function othKey(){var o=S.oth||{},bn=budNet();return [o.tipo,bn?'b':'n',bud13()?1:0,bud14()?1:0].join('|')}
 function othHTML(){var o=S.oth||{},bn=budNet(),y=(o.tipo==='dip'||o.tipo==='aut'||o.tipo==='alt');
   var h='<label class="l" for="o_tipo_X">Hai un altro reddito oltre al calcio?</label><select id="o_tipo_X" data-o="tipo"><option value="">Scegli</option><option value="no"'+(o.tipo==='no'?' selected':'')+'>No, nessun altro reddito</option><option value="dip"'+(o.tipo==='dip'?' selected':'')+'>Sì, stipendio da dipendente</option><option value="aut"'+(o.tipo==='aut'?' selected':'')+'>Sì, lavoro autonomo o partita IVA</option><option value="alt"'+(o.tipo==='alt'?' selected':'')+'>Sì, pensione o altro reddito</option></select>';
   if(y){h+='<p class="sub" style="margin:8px 0 0">'+OTH_HINT[o.tipo]+'</p>'
-   +('<p class="sub" style="margin:10px 0 0"><b>È una stima.</b> Basta il netto che ti arriva al mese dall\'altro lavoro (diverso dal calcio), lo trovi sul cedolino. I dati definitivi li avrai solo con la CU a fine anno.</p><label class="l" for="o_netm_X">Netto mensile dell\'altro lavoro (dal cedolino)</label><div class="eur"><input type="text" inputmode="decimal" id="o_netm_X" data-o="netm" value="'+(o.netm||'')+'"></div><div class="l" style="margin-top:10px">Hai anche (dall\'altro lavoro):</div><label class="oth-ck"><input type="checkbox" data-om="m13"'+(o.m13?' checked':'')+'> Tredicesima</label><label class="oth-ck"><input type="checkbox" data-om="m14"'+(o.m14?' checked':'')+'> Quattordicesima</label><p class="sub" style="margin:4px 0 0">Mensilità annue: <b>'+(12+(o.m13?1:0)+(o.m14?1:0))+'</b></p><label class="l" for="o_neta_X">oppure netto annuo</label><div class="eur"><input type="text" inputmode="decimal" id="o_neta_X" data-o="neta" value="'+(o.neta||'')+'"></div>')
+   +('<p class="sub" style="margin:10px 0 0"><b>È una stima.</b> Basta il netto che ti arriva al mese dall\'altro lavoro (diverso dal calcio), lo trovi sul cedolino. I dati definitivi li avrai solo con la CU a fine anno.</p><label class="l" for="o_netm_X">Netto mensile dell\'altro lavoro (dal cedolino)</label><div class="eur"><input type="text" inputmode="decimal" id="o_netm_X" data-o="netm" value="'+(o.netm||'')+'"></div><div class="l" style="margin-top:10px">Hai anche (dall\'altro lavoro):</div>'+(bud13()?'<p class="sub" style="margin:4px 0">Tredicesima: presa dal tuo Budget ✓</p>':'<label class="oth-ck"><input type="checkbox" data-om="m13"'+(o.m13?' checked':'')+'><span>Tredicesima</span></label>')+(bud14()?'<p class="sub" style="margin:4px 0">Quattordicesima: presa dal tuo Budget ✓</p>':'<label class="oth-ck"><input type="checkbox" data-om="m14"'+(o.m14?' checked':'')+'><span>Quattordicesima</span></label>')+'<p class="sub" style="margin:4px 0 0">Mensilità annue: <b>'+mensN()+'</b></p><label class="l" for="o_neta_X">oppure netto annuo</label><div class="eur"><input type="text" inputmode="decimal" id="o_neta_X" data-o="neta" value="'+(o.neta||'')+'"></div>')
    +'<p class="sub oth-sum" role="status">'+othSum()+'</p>'
    +'<div class="oth-note"><b>INPS e INAIL non si sommano all\'altro reddito:</b> si calcolano solo sul compenso sportivo. <b>L\'IRPEF invece sì:</b> la parte di compenso sportivo sopra 15.000 € si somma all\'altro imponibile, quindi conta in che fascia cadi. Verifica con un professionista.</div>'}
   return h}
@@ -1583,7 +1602,7 @@ function othRender(){['eng','sim','off'].forEach(function(k){var el=document.get
 function othUpdate(){var s=othSum();$$('.oth-sum').forEach(function(e){e.innerHTML=s});$$('[data-o="imp"]').forEach(function(e){if(e!==document.activeElement)e.value=(S.oth||{}).imp||''});$$('[data-o="netm"]').forEach(function(e){if(e!==document.activeElement)e.value=(S.oth||{}).netm||''});$$('[data-o="neta"]').forEach(function(e){if(e!==document.activeElement)e.value=(S.oth||{}).neta||''})}
 function syncAltro(){var v=String(Math.round(othImp().v));S.eng.altro=v;S.sim.altro=v;if(othKey()!==_othKey)othRender();else othUpdate()}
 document.addEventListener('input',function(e){var t=e.target,k=t&&t.getAttribute&&t.getAttribute('data-o');if(!k||k==='tipo')return;S.oth[k]=t.value;save();renderAll()});
-document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-om')){S.oth[t.getAttribute('data-om')]=t.checked?1:0;S.oth.mens=String(12+(S.oth.m13?1:0)+(S.oth.m14?1:0));save();othRender();renderAll();return}if(t&&t.getAttribute&&t.getAttribute('data-o')==='tipo'){S.oth.tipo=t.value;save();othRender();renderAll()}else if(t&&t.getAttribute&&t.getAttribute('data-o')==='mens'){S.oth.mens=t.value;save();renderAll()}});
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-om')){S.oth[t.getAttribute('data-om')]=t.checked?1:0;S.oth.mens=String(mensN());save();othRender();renderAll();return}if(t&&t.getAttribute&&t.getAttribute('data-o')==='tipo'){S.oth.tipo=t.value;save();othRender();renderAll()}else if(t&&t.getAttribute&&t.getAttribute('data-o')==='mens'){S.oth.mens=t.value;save();renderAll()}});
 document.addEventListener('focusin',function(e){var el=e.target;if(!el||el.tagName!=='INPUT'||!el.closest||!el.closest('#p-contratto,#p-netto,#p-conformita'))return;if(/^0([.,]0+)?$/.test(String(el.value||'').trim())){el.value='';el.setAttribute('data-z','1')}});
 document.addEventListener('focusout',function(e){var el=e.target;if(el&&el.getAttribute&&el.getAttribute('data-z')==='1'){el.removeAttribute('data-z');if(el.value==='')el.value='0'}});
 function activeCols(){var e=S.eng||{},set=e.catSet||num(e.comp)>0||num(e.net)>0,m={'Serie D':'lD','Eccellenza':'lE','Promozione':'lP'},A=COLS_ALL;
@@ -1639,11 +1658,11 @@ R.eng=function(){
     var tot=m.net+es;
     netCard=(solved?'<div class="card"><h3>Lordo da scrivere nel contratto</h3><div class="big">'+eur(Ctot)+'</div><div class="sub">all\'anno, cioè circa '+eur(Ctot/mesi)+' al mese per '+mesi+' mesi. Con questo lordo ti restano '+eur(netIn)+' netti all\'anno. Stima: fai confermare la cifra da un professionista.</div></div>':'')
     +'<div class="card"><h3>Netto stimato</h3><div class="big">'+eur(tot)+'</div><div class="sub">all\'anno, circa '+eur(tot/mesi)+' al mese per '+mesi+' mesi'+(es>0?', compresi i rimborsi esenti':'')+'</div>'
-    +'<div class="tw"><table><tbody><tr><td>Compenso lordo</td><td>'+eur(m.C)+'</td></tr><tr><td>INPS a tuo carico (1/3)</td><td>'+mn(m.w)+'</td></tr>'
+    +'<div class="wvb"><div class="tw"><table><tbody><tr><td>Compenso lordo</td><td>'+eur(m.C)+'</td></tr><tr><td>INPS a tuo carico (1/3)</td><td>'+mn(m.w)+'</td></tr>'
     +(m.inaW>0?'<tr><td>INAIL a tuo carico</td><td>−'+eur(m.inaW)+'</td></tr>':'')
     +'<tr><td>IRPEF e addizionali</td><td>'+mn(m.tax+m.add)+'</td></tr><tr><td>Netto del compenso</td><td>'+eur(m.net)+'</td></tr>'
     +(es>0?'<tr><td>Rimborsi esenti, senza tasse</td><td>+'+eur(es)+'</td></tr>':'')
-    +'<tr class="tot"><td>Netto annuo</td><td>'+eur(tot)+'</td></tr><tr><td>Costo per il club</td><td>'+eur(m.cost+es)+'</td></tr></tbody></table></div>'
+    +'<tr class="tot"><td>Netto annuo</td><td>'+eur(tot)+'</td></tr><tr><td>Costo per il club</td><td>'+eur(m.cost+es)+'</td></tr></tbody></table></div></div>'
     +'<button class="btn inline" type="button" id="use-eng">Usa nel Budget</button></div>';
   }else{
     netCard='<div class="card"><h3>Netto stimato</h3><div class="big">–</div><div class="sub">Serve un compenso da maggiorenne per il calcolo.</div></div>';
@@ -1758,15 +1777,15 @@ function offCalc(){var altro=othImp().v,inc=!!S.sim.rinc;return OFFS().map(funct
 function offOut(){var L=offCalc();if(L.length<2)return '<p class="sub" style="margin:0">Scrivi il compenso lordo di almeno <b>due offerte</b> per vedere il confronto.</p>';
  var bt=L.reduce(function(a,b){return b.tot>a.tot?b:a}),bm=L.reduce(function(a,b){return b.mm>a.mm?b:a});
  function row(lab,f,cls,best){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+lab+'</td>'+L.map(function(x){return '<td'+(best&&best(x)?' class="best"':'')+'>'+f(x)+'</td>'}).join('')+'</tr>'}
- var h='<div class="ofw"><table class="oft"><thead><tr><th></th>'+L.map(function(x){return '<th>'+tesc(x.n)+'<br><span class="sub" style="font-weight:400">'+x.cat+'</span></th>'}).join('')+'</tr></thead><tbody>'
+ var h='<div class="wvb"><div class="ofw"><table class="oft"><thead><tr><th></th>'+L.map(function(x){return '<th>'+tesc(x.n)+'<br><span class="sub" style="font-weight:400">'+x.cat+'</span></th>'}).join('')+'</tr></thead><tbody>'
  +row('Compenso lordo',function(x){return eur(x.Ca)})+row('Rimborsi esenti',function(x){return x.rE>0?'+'+eur(x.rE):'–'})+row('INPS a tuo carico',function(x){return mnn(x.r.w)})+row('IRPEF e addizionali',function(x){return mnn(x.r.tax+x.r.add)})
- +row('Netto annuo',function(x){return eur(x.tot)},'tot',function(x){return x===bt})+row('Mesi di pagamento',function(x){return x.mesi})+row('Netto al mese',function(x){return eur(x.mm)},'tot',function(x){return x===bm})+row('Costo per il club',function(x){return eur(x.cost)})+'</tbody></table></div>';
+ +row('Netto annuo',function(x){return eur(x.tot)},'tot',function(x){return x===bt})+row('Mesi di pagamento',function(x){return x.mesi})+row('Netto al mese',function(x){return eur(x.mm)},'tot',function(x){return x===bm})+row('Costo per il club',function(x){return eur(x.cost)})+'</tbody></table></div></div>';
  var sorted=L.slice().sort(function(a,b){return b.tot-a.tot}),d=sorted[0].tot-sorted[1].tot;
  h+='<p style="margin:10px 0 0"><b>'+tesc(bt.n)+'</b> è l\'offerta con più netto all\'anno'+(d>=1?': <b>+'+eur(d)+'</b> rispetto alla seconda ('+tesc(sorted[1].n)+').':'.')+(bm!==bt?'<br>Se conti il netto <b>al mese</b>, conviene <b>'+tesc(bm.n)+'</b> ('+eur(bm.mm)+' al mese): cambiano i mesi in cui il club ti paga.':'')+'</p>'
  +'<p class="sub" style="margin:6px 0 0">Stima con le regole del simulatore (stesso fisco per tutte le categorie, opzioni e altro reddito qui sopra). Non conta il resto: durata, premi, diritti, spese. Fai confermare la cifra da un professionista prima di firmare.</p>';
  return h}
 function offCards(){return OFFS().map(function(o,i){var c='ABC'.charAt(i);function inp(l,k,ph,e){return '<div><label class="l">'+l+'</label>'+(e?'<div class="eur"><input type="text" data-of="'+i+'|'+k+'" inputmode="decimal" value="'+tesc(o[k])+'" placeholder="'+ph+'"></div>':'<input type="text" data-of="'+i+'|'+k+'" inputmode="'+(k==='m'?'numeric':'text')+'" value="'+tesc(o[k])+'" placeholder="'+ph+'">')+'</div>'}
- return '<div class="card" style="margin-bottom:14px"><h3>Offerta '+c+'</h3><div class="fields f3">'+inp('Squadra','n','Nome del club',0)+'<div><label class="l">Categoria</label><select data-of="'+i+'|cat">'+['Serie D','Eccellenza','Promozione','Prima Categoria','Seconda Categoria','Terza Categoria'].map(function(x){return '<option'+(o.cat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'+inp('Compenso lordo annuo','l','0',1)+inp('Mesi in cui il club ti paga','m','10',0)+inp('Rimborsi spese esenti (€ l\'anno)','r','0',1)+'</div></div>'}).join('')}
+ return '<div class="card" style="margin-bottom:14px"><h3>Offerta '+c+'</h3><div class="fields f3">'+inp('Squadra','n','Nome del club',0)+'<div><label class="l">Categoria</label><select data-of="'+i+'|cat">'+['Serie D','Eccellenza','Promozione','Prima Categoria','Seconda Categoria','Terza Categoria'].map(function(x){return '<option'+(o.cat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'+inp('Compenso lordo annuo','l','…',1)+inp('Mesi in cui il club ti paga','m','…',0)+inp('Rimborsi spese esenti (€ l\'anno)','r','…',1)+'</div></div>'}).join('')}
 R.offerte=function(full){syncAltro();var c=document.getElementById('off-cards'),r=document.getElementById('off-res');if(!c||!r)return;if(full===true||!c.innerHTML)c.innerHTML=offCards();r.innerHTML=offOut()};
 document.addEventListener('input',function(e){var t=e.target,of=t&&t.getAttribute&&t.getAttribute('data-of');if(!of)return;var o=of.split('|');OFFS()[+o[0]][o[1]]=t.value;save();var r=document.getElementById('off-res');if(r)r.innerHTML=offOut()});
 R.sim=function(){
@@ -1779,8 +1798,8 @@ R.sim=function(){
     var rE=inc?Math.min(ri,Ca):ri,r=calc(inc?Math.max(0,Ca-rE):Ca,altro);r.sol=sol;r.nt=nt;r.Ca=Ca;r.ri=rE;r.tot=r.net+rE;r.rem=r.w+r.inaW+r.tax+r.add;return r});
   var cand=COLSall.map(function(c,i){return (num(S.sim[c[0]])>0||num(S.sim['n'+c[0].charAt(1)])>0)?i:-1}).filter(function(i){return i>=0}),selI=-1;
   if(cand.length){selI=cand[0];cand.forEach(function(i){if(COLSall[i][0]===S.sim.last)selI=i})}
-  var mh='<h3>Compenso annuo</h3><table class="mini"><thead><tr><th>Categoria</th><th>Lordo</th><th>Netto</th></tr></thead><tbody>'+COLSall.map(function(c,i){var k='n'+c[0].charAt(1),L=num(S.sim[c[0]])>0,N=num(S.sim[k])>0;
-    return '<tr><td><b>'+c[1]+'</b></td><td><div class="eur"><input type="text" inputmode="decimal" aria-label="Lordo '+c[1]+'" data-k="sim.'+c[0]+'" data-r="sim" value="'+(S.sim[c[0]]||'')+'"'+(N&&!L?' disabled placeholder="'+eur(resAll[i].Ca)+'"':'')+'></div></td><td><div class="eur"><input type="text" inputmode="decimal" aria-label="Netto '+c[1]+'" data-k="sim.'+k+'" data-r="sim" value="'+(S.sim[k]||'')+'"'+(L?' disabled':'')+'></div></td></tr>'}).join('')+'</tbody></table><p class="sub" style="margin:8px 0 0">Compila solo Lordo o solo Netto: l\'altro si blocca, perché non sono confrontabili. Con il netto ti dico il lordo da far scrivere nel contratto. Il riepilogo qui sotto mostra solo la categoria che hai compilato.</p>';
+  var mh='<h3>Compenso annuo</h3><div class="wvb"><table class="mini"><thead><tr><th>Categoria</th><th>Lordo</th><th>Netto</th></tr></thead><tbody>'+COLSall.map(function(c,i){var k='n'+c[0].charAt(1),L=num(S.sim[c[0]])>0,N=num(S.sim[k])>0;
+    return '<tr><td><b>'+c[1]+'</b></td><td><div class="eur"><input type="text" inputmode="decimal" aria-label="Lordo '+c[1]+'" data-k="sim.'+c[0]+'" data-r="sim" value="'+(S.sim[c[0]]||'')+'"'+(N&&!L?' disabled placeholder="'+eur(resAll[i].Ca)+'"':'')+'></div></td><td><div class="eur"><input type="text" inputmode="decimal" aria-label="Netto '+c[1]+'" data-k="sim.'+k+'" data-r="sim" value="'+(S.sim[k]||'')+'"'+(L?' disabled':'')+'></div></td></tr>'}).join('')+'</tbody></table></div><p class="sub" style="margin:8px 0 0">Compila solo Lordo o solo Netto: l\'altro si blocca, perché non sono confrontabili. Con il netto ti dico il lordo da far scrivere nel contratto. Il riepilogo qui sotto mostra solo la categoria che hai compilato.</p>';
   var inEl=$('#sim-in');
   function bindIn(){$$('#sim-in [data-k]').forEach(function(el){el.addEventListener('input',function(){var kk=el.getAttribute('data-k');S.sim.last='l'+kk.charAt(kk.length-1);setP(kk,el.value);save();renderAll()})})}
   var act=document.activeElement,ak=act&&act.getAttribute&&act.getAttribute('data-k'),ap=act&&act.selectionStart,inIn=act&&act.closest&&act.closest('#sim-in');
@@ -1789,7 +1808,7 @@ R.sim=function(){
   COLS=[COLSall[selI]];var res=[resAll[selI]];
   function row(l,f,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td>'+res.map(function(r){return '<td>'+f(r)+'</td>'}).join('')+'</tr>'}
   function head(t){return '<tr><td colspan="'+(COLS.length+1)+'" class="sec-h">'+t+'</td></tr>'}
-  var h='<table style="min-width:0;width:100%"><thead><tr><th></th>'+COLS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>';
+  var h='<div class="wvb"><table style="min-width:0;width:100%"><thead><tr><th></th>'+COLS.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr></thead><tbody>';
   h+='<tr><td>Contratto tipico</td>'+COLS.map(function(c){return '<td class="sub" style="font-size:.8rem">'+c[2]+'</td>'}).join('')+'</tr>';
   if(o.rinc){
     h+=row('Meno i rimborsi già dentro il compenso',function(r){return '−'+eur(r.ri)});
@@ -1819,7 +1838,7 @@ R.sim=function(){
   h+=row('di cui INPS e INAIL',function(r){return r.Ca?pct((r.w+r.inaW)/r.Ca):'–'});
   h+=row('di cui IRPEF e addizionali',function(r){return r.Ca?pct((r.tax+r.add)/r.Ca):'–'});
   h+=row('Costo per il club',function(r){return eur(r.cost+r.ri)});
-  h+='<tr><td></td>'+COLS.map(function(c,i){return '<td><button class="btn inline" type="button" data-use="'+i+'">Usa nel Budget</button></td>'}).join('')+'</tr></tbody></table>';
+  h+='<tr><td></td>'+COLS.map(function(c,i){return '<td><button class="btn inline" type="button" data-use="'+i+'">Usa nel Budget</button></td>'}).join('')+'</tr></tbody></table></div>';
   var active=document.activeElement,k=active&&active.getAttribute&&active.getAttribute('data-k'),pos=active&&active.selectionStart;
   $('#sim-out').innerHTML=h;
   $$('#sim-out [data-k]').forEach(function(el){
@@ -1831,7 +1850,7 @@ R.sim=function(){
   if(k){var n=$('#sim-out [data-k="'+k+'"]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
   /* spiegazione */
   var r=res[0],cn=COLS[0][1];
-  var ex='<h3>Come calcolo, con i numeri di '+cn+'</h3><ol class="r" style="margin-top:0">'
+  var ex='<ol class="r" style="margin-top:0">'
    +'<li><b>Compenso lordo concordato:</b> '+eur(r.Ca)+(o.rinc?', di cui '+eur(r.ri)+' di rimborsi esenti. Tasse e contributi si calcolano su '+eur(r.C)+'.':'.')+' I primi 5.000 € non pagano né INPS né IRPEF.</li>'
    +'<li><b>Parte su cui paghi INPS:</b> '+eur(r.C)+' − 5.000 € = '+eur(r.base)+'.'+(o.min&&r.C>5000?' Con il minimale la parte previdenziale si calcola su almeno '+eur(18808)+'.':'')+'</li>'
    +'<li><b>INPS previdenziale:</b> 25% × '+(o.rid?'metà di ':'')+eur(r.ivsBase)+' = '+eur(r.ivs)+'.</li>'
@@ -1842,22 +1861,22 @@ R.sim=function(){
    +'<li><b>IRPEF netta:</b> '+eur(r.tax)+' (aliquote 23%, 33%, 43% meno le detrazioni da lavoro dipendente). <b>Addizionali:</b> '+eur(r.add)+'.</li>'
    +'<li><b>Netto:</b> '+eur(r.C)+' − contributi − INAIL − IRPEF − addizionali = '+eur(r.net)+'. Più '+eur(r.ri)+' di rimborsi esenti = <b>'+eur(r.tot)+'</b>.</li></ol>'
    +'<p class="sub" style="margin:8px 0 0">Il minimale INPS è la base minima su cui il club può versare i contributi. Le tabelle AIC lo usano anche se il compenso è basso. Il club può invece calcolare sul compenso vero, ed è quello che faccio se non spunti la casella.</p>';
-  $('#sim-how').innerHTML=ex;
+  $('#sim-how').innerHTML='';var so=$('#sim-out');if(so)so.insertAdjacentHTML('beforeend','<details class="calcinfo"><summary>Informazioni su come avvengono i calcoli ('+cn+')</summary>'+ex+'</details>');
   renderVar();
 };
 function renderVar(){
-  var el=$('#var-out');if(!el)return;
+  var el=$('#var-out');if(!el)return;var sc0=$('#s_cmp');if(sc0&&sc0.closest&&sc0.closest('.fields'))sc0.closest('.fields').hidden=(activeCols().length===1);
   COLS=activeCols();var key=COLS.some(function(c){return c[0]===S.sim.cmp})?S.sim.cmp:COLS[0][0],Ca=num(S.sim[key]),C=S.sim.rinc?Math.max(0,Ca-Math.min(num(S.sim.rimb),Ca)):Ca,cur=num(S.sim.altro),nm=(COLS.filter(function(c){return c[0]===key})[0]||COLS[0])[1];
   if(!(Ca>0)){el.innerHTML='<p class="sub" style="margin:0">Scrivi un compenso per '+nm+' nella tabella sopra.</p>';return}
   var L=[0,10000,15000,20000,28000,35000,50000,60000,80000];
   if(L.indexOf(cur)<0)L.push(cur);
   L.sort(function(a,b){return a-b});
-  var h='<table style="min-width:560px"><thead><tr><th>Altro reddito</th><th>INPS e INAIL</th><th>IRPEF e addizionali</th><th>Netto del compenso</th><th>Ti viene tolto</th></tr></thead><tbody>';
+  var h='<div class="wvb"><div class="vgrid"><div class="vh"><div>Altro reddito</div><div>INPS e INAIL</div><div>IRPEF e addizionali</div><div>Netto del compenso</div><div>Ti viene tolto</div></div>';
   L.forEach(function(a){
     var r=calc(C,a),tk=(r.w+r.inaW+r.tax+r.add),f=Ca>0?tk/Ca:0,me=(a===cur);
-    h+='<tr'+(me?' class="tot"':'')+'><td>'+eur(a)+(me?' (il tuo)':'')+'</td><td>'+eur(r.w+r.inaW)+'</td><td>'+eur(r.tax+r.add)+'</td><td>'+eur(r.net)+'</td><td style="min-width:110px"><b>'+pct(f)+'</b><div class="bar" style="margin-top:4px"><i style="width:'+Math.min(100,f*100)+'%"></i></div></td></tr>';
+    h+='<div class="vr'+(me?' me':'')+'"><div>'+eur(a)+(me?'<small>(NEL TUO CASO)</small>':'')+'</div><div>'+eur(r.w+r.inaW)+'</div><div>'+eur(r.tax+r.add)+'</div><div>'+eur(r.net)+'</div><div><b>'+pct(f)+'</b></div></div>';
   });
-  h+='</tbody></table>'+(C<=15000?'<p class="sub" style="margin:10px 0 0">Con '+eur(C)+' di compenso resti sotto i 15.000 €: l\'IRPEF è sempre 0 e l\'altro reddito non cambia nulla. Cambiano solo i contributi INPS.</p>':'<p class="sub" style="margin:10px 0 0">Più alto è l\'altro reddito, più alta è la fascia IRPEF su cui cade la parte di compenso sopra 15.000 €, e meno detrazioni ti restano.</p>');
+  h+='</div></div>'+(C<=15000?'<p class="sub" style="margin:10px 0 0">Con '+eur(C)+' di compenso resti sotto i 15.000 €: l\'IRPEF è sempre 0 e l\'altro reddito non cambia nulla. Cambiano solo i contributi INPS.</p>':'<p class="sub" style="margin:10px 0 0">Più alto è l\'altro reddito, più alta è la fascia IRPEF su cui cade la parte di compenso sopra 15.000 €, e meno detrazioni ti restano.</p>');
   el.innerHTML=h;
 }
 
@@ -2113,7 +2132,7 @@ R.bud=function(){
   var bl=tasso===null?'Inserisci le entrate':(tasso<0?'Deficit':(tasso<0.1?'Margine stretto':(tasso<0.2?'Margine discreto':'Margine solido')));
   function r(l,a,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+eur(a/12)+'</td><td>'+eur(a)+'</td></tr>'}
   $('#b-sum').innerHTML='<thead><tr><th></th><th>Al mese</th><th>All\'anno</th></tr></thead><tbody>'
-   +r('Entrate',ent)+r('Spese',sp)+r('Avanzo (entrate meno spese)',sur,'tot')+r('Avanzo già destinato (Obiettivi)',T.SV)+r('Avanzo senza destinazione',res)
+   +r('Entrate',ent)+r('Spese',sp,'rneg')+r('Avanzo (entrate meno spese)',sur,'tot')+r('Avanzo già destinato (Obiettivi)',T.SV)+r('Avanzo senza destinazione',res)
    +'<tr><td>Tasso di risparmio</td><td>'+(tasso===null?'–':pct(tasso))+'</td><td>'+(tasso===null?'–':pct(tasso))+'</td></tr><tr><td>Come sta andando</td><td colspan="2">'+pill(band,bl)+'</td></tr></tbody>';
   if(res<0&&T.SV>0)$('#b-sum').insertAdjacentHTML('beforeend','<tr><td colspan="3" class="sub">Metti da parte più di quanto ti avanza: i conti non tornano. Riduci quanto metti da parte o le spese.</td></tr>');
   var obj=num(S.obj)/100;
